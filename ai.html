@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Analysis - AI-Driven Crop Health Diagnosis</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ai-styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div id="background-canvas"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo-text">AI-Driven Crop Health Diagnosis</h1>
+                <div class="logo-container">
+                    <div class="logo-circle">
+                        <img src="images/EcoSentinels.png" alt="Team Logo" class="logo-img">
+                        <span class="logo-label">Team</span>
+                    </div>
+                    <div class="logo-circle">
+                        <img src="images/DSSA.png" alt="Department Logo" class="logo-img">
+                        <span class="logo-label">Department</span>
+                    </div>
+                    <div class="logo-circle">
+                        <img src="images/VIT.png" alt="College Logo" class="logo-img">
+                        <span class="logo-label">College</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="./index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="ai.html" class="nav-link active">AI Analysis</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- AI Analysis Section -->
+        <section class="ai-analysis-section fade-in">
+            <div class="container">
+                <h2 class="section-title">AI Analysis</h2>
+                
+                <!-- Upload Area -->
+                <div class="upload-container" id="uploadContainer">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <div class="upload-icon">🌿</div>
+                            <h3 class="upload-title">Upload Leaf Image</h3>
+                            <p class="upload-description">Drag and drop your leaf image here or click to browse</p>
+                            <p class="upload-formats">Supported formats: JPG, PNG, WebP (Max: 10MB)</p>
+                            <input type="file" id="fileInput" class="file-input" accept="image/*">
+                            <button class="upload-btn" id="uploadBtn">
+                                <span class="btn-icon">📁</span>
+                                Choose Image
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Preview and Analysis -->
+                <div class="analysis-container" id="analysisContainer" style="display: none;">
+                    <!-- Image Preview -->
+                    <div class="image-preview-section">
+                        <h3 class="preview-title">Image Preview</h3>
+                        <div class="image-preview-wrapper">
+                            <img id="previewImage" class="preview-image" alt="Uploaded leaf image">
+                            <div class="image-info" id="imageInfo">
+                                <div class="info-item">
+                                    <span class="info-label">File Name:</span>
+                                    <span class="info-value" id="fileName">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">File Size:</span>
+                                    <span class="info-value" id="fileSize">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Dimensions:</span>
+                                    <span class="info-value" id="imageDimensions">-</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="preview-actions">
+                            <button class="action-btn secondary-btn" id="changeImageBtn">
+                                <span class="btn-icon">🔄</span>
+                                Change Image
+                            </button>
+                            <button class="action-btn primary-btn" id="diagnoseBtn">
+                                <span class="btn-icon">🔬</span>
+                                <span class="btn-text">Diagnose Image</span>
+                                <div class="btn-loader" style="display: none;">
+                                    <div class="spinner"></div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Upload Loading -->
+                    <div class="upload-loading" id="uploadLoading" style="display: none;">
+                        <div class="loading-content">
+                            <div class="loading-spinner"></div>
+                            <h3>Processing Image...</h3>
+                            <p>Please wait while we prepare your image for analysis</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="uploadProgress"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analysis Loading -->
+                    <div class="analysis-loading" id="analysisLoading" style="display: none;">
+                        <div class="loading-content">
+                            <div class="ai-loading-animation">
+                                <div class="neural-network">
+                                    <div class="neuron" style="--delay: 0s;"></div>
+                                    <div class="neuron" style="--delay: 0.2s;"></div>
+                                    <div class="neuron" style="--delay: 0.4s;"></div>
+                                    <div class="neuron" style="--delay: 0.6s;"></div>
+                                </div>
+                            </div>
+                            <h3>AI Analysis in Progress</h3>
+                            <p>Our advanced AI is analyzing your leaf image for health assessment</p>
+                            <div class="analysis-steps">
+                                <div class="step-item active" id="step1">
+                                    <span class="step-icon">🔍</span>
+                                    <span class="step-text">Image Processing</span>
+                                </div>
+                                <div class="step-item" id="step2">
+                                    <span class="step-icon">🧠</span>
+                                    <span class="step-text">AI Analysis</span>
+                                </div>
+                                <div class="step-item" id="step3">
+                                    <span class="step-icon">📊</span>
+                                    <span class="step-text">Generating Report</span>
+                                </div>
+                                <div class="step-item" id="step4">
+                                    <span class="step-icon">📄</span>
+                                    <span class="step-text">Creating PDF</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PDF Results -->
+                <div class="pdf-results" id="pdfResults" style="display: none;">
+                    <div class="results-header">
+                        <h3 class="results-title">Analysis Complete</h3>
+                        <p class="results-description">Your leaf health analysis report is ready</p>
+                    </div>
+                    
+                    <div class="pdf-container">
+                        <div class="pdf-preview">
+                            <div class="pdf-icon">📄</div>
+                            <div class="pdf-info">
+                                <h4 class="pdf-title">Leaf Health Analysis Report</h4>
+                                <p class="pdf-details">Generated on <span id="reportDate"></span></p>
+                                <p class="pdf-size">PDF • <span id="pdfSize">2.3 MB</span></p>
+                            </div>
+                        </div>
+                        
+                        <div class="pdf-actions">
+                            <button class="action-btn primary-btn" id="openPdfBtn">
+                                <span class="btn-icon">👁️</span>
+                                View Report
+                            </button>
+                            <button class="action-btn secondary-btn" id="downloadPdfBtn">
+                                <span class="btn-icon">⬇️</span>
+                                Download PDF
+                            </button>
+                            <button class="action-btn danger-btn" id="discardPdfBtn">
+                                <span class="btn-icon">❌</span>
+                                Discard
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stored PDF Indicator -->
+                    <div class="stored-pdf" id="storedPdf" style="display: none;">
+                        <div class="stored-pdf-content">
+                            <div class="stored-pdf-icon">💾</div>
+                            <div class="stored-pdf-text">
+                                <span class="stored-title">Report Stored</span>
+                                <span class="stored-description">Your analysis report is temporarily saved</span>
+                            </div>
+                            <button class="stored-pdf-close" id="closePdfBtn">
+                                <span class="btn-icon">✕</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New Analysis Button -->
+                <div class="new-analysis" id="newAnalysisSection" style="display: none;">
+                    <button class="action-btn accent-btn" id="newAnalysisBtn">
+                        <span class="btn-icon">🆕</span>
+                        Start New Analysis
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer fade-in">
+        <div class="container">
+            <div class="footer-content">
+                <h3 class="footer-title">AI-Driven Crop Health Diagnosis</h3>
+                <p class="footer-text">Revolutionizing agriculture through artificial intelligence and computer vision technology.</p>
+                <div class="footer-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">🍃</span>
+                        <span class="feature-text">Leaf Health Assessment</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📏</span>
+                        <span class="feature-text">Damage Quantification</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📊</span>
+                        <span class="feature-text">Leaf Area Index</span>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 AI-Driven Crop Health Diagnosis Team. Built for Hackathon.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PDF Modal (Hidden by default) -->
+    <div class="pdf-modal" id="pdfModal" style="display: none;">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Leaf Health Analysis Report</h3>
+                <button class="modal-close" id="modalClose">
+                    <span class="btn-icon">✕</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <iframe id="pdfViewer" class="pdf-viewer" src=""></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="ai-script.js"></script>
+</body>
+</html>
